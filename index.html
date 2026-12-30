@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зимовий табір Міші — Офіційний сайт гри</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #090d16;
+      color: #f8fafc;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.65);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.25s;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    .header-play-btn {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .header-play-btn:hover {
+      transform: scale(1.04);
+    }
+
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #94a3b8;
+      max-width: 650px;
+      margin: 0 auto 48px auto;
+      font-size: 1.05rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding-top: 90px;
+      padding-bottom: 80px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #38bdf8;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.3rem;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #ffffff 30%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.18rem;
+      color: #cbd5e1;
+      max-width: 700px;
+      margin: 0 auto 36px auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #ffffff;
+      border: none;
+      padding: 16px 34px;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(99, 102, 241, 0.6);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 16px 34px;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.25s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 28px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .card-emoji {
+      font-size: 3.5rem;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+
+    .card-role {
+      color: #38bdf8;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+
+    .days-explorer {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      padding: 32px;
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .day-tab {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .day-tab.active, .day-tab:hover {
+      background: #38bdf8;
+      color: #090d16;
+      border-color: #38bdf8;
+    }
+
+    .day-details {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 14px;
+    }
+
+    .day-time-tag {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde68a;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .events-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .event-pill {
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      color: #e0e7ff;
+    }
+
+    .quiz-box {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 28px;
+      padding: 36px;
+      max-width: 750px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .quiz-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .quiz-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #38bdf8;
+    }
+
+    .quiz-result {
+      margin-top: 18px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      min-height: 28px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .game-window {
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 24px;
+      max-width: 780px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(56, 189, 248, 0.3);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-right: 45px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sim-timer {
+      color: #fbbf24;
+      font-weight: 800;
+      font-size: 1.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sim-progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .sim-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      transition: width 0.3s linear;
+    }
+
+    .sim-stage {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 26px 18px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .sim-emoji {
+      font-size: 4.2rem;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .sim-schedule {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .sim-item {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+
+    .sim-item.done {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .sim-item.current {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.25);
+      border: 1px solid #38bdf8;
+      font-weight: 600;
+    }
+
+    .sim-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .sim-btn {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      background: #38bdf8;
+      color: #090d16;
+      transition: opacity 0.2s;
+    }
+
+    .sim-btn:hover {
+      opacity: 0.9;
+    }
+
+    .sim-btn.secondary {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #64748b;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 650px) {
+      .hero h1 { font-size: 2.2rem; }
+      nav { display: none; }
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="snow-container" id="snow"></div>
+
+  <header>
+    <div class="logo">❄️ CAMP SIMULATOR: МІША</div>
+    <nav>
+      <a href="#about">Про гру</a>
+      <a href="#characters">Персонажі</a>
+      <a href="#days">7 днів сюжету</a>
+      <a href="#quiz">Вікторина</a>
+    </nav>
+    <button class="header-play-btn" onclick="openGame()">▶ Грати зараз</button>
+  </header>
+
+  <section class="hero" id="about">
+    <div class="hero-badge">🎮 Пригодницька гра-симулятор</div>
+    <h1>Зимовий табір Міші:<br>7 днів шалених пригод</h1>
+    <p>Поринь у справжню атмосферу зимового табору разом із Мішею, Лерою та Артемом! Катайся на плюшках і лижах, вчи IT та англійську, парся в бані, смаж маршмелоу, катайся на поні та встигни на потяг до Києва.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="openGame()">🚀 Запустити гру на сайті</button>
+      <a href="#days" class="btn-secondary">📅 Оглянути всі 7 днів</a>
+    </div>
+  </section>
+
+  <section id="characters">
+    <h2 class="section-title">Головні герої гри</h2>
+    <p class="section-subtitle">Твоя непереможна команда, з якою жодна хвилина в таборі не минає нудно.</p>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-emoji">🏂</div>
+        <span class="card-role">Головний герой</span>
+        <h3>Міша</h3>
+        <p>Відчайдушний підкорювач засніжених схилів, фанат IT-технологій, сноуборду та головний організатор вечірніх пригод.</p>
+      </div>
+      <div class="card">
+        <div class="card-emoji">🎿</div>
+        <span class="card-role">Найкраща подруга</span>
+        <h3>Лера</h3>
+        <p>Завжди готова до спусків на плюшках та лижах, підтримує команду на уроках англійської та створює крутий настрій.</p>
+      </div>
+      <div class="card">
+        <div class="card-emoji">🔥</div>
+        <span class="card-role">Найкращий друг</span>
+        <h3>Артем</h3>
+        <p>Експерт із швидкісного катання з гірки, напарник по бані та майстер смаження ідеального маршмелоу біля вогнища.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="days">
+    <h2 class="section-title">Сюжет та таймінг рівнів</h2>
+    <p class="section-subtitle">Кожен ігровий день іде в реальному часі зі своїм унікальним розкладом та локаціями.</p>
+    <div class="days-explorer">
+      <div class="day-tabs" id="previewTabs"></div>
+      <div class="day-details" id="previewContent"></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2 class="section-title">Перевір, чи готовий ти до табору</h2>
+    <p class="section-subtitle">Дай відповідь на питання зі світу гри «Зимовий табір Міші».</p>
+    <div class="quiz-box">
+      <h3 id="quizQuestion">Питання 1</h3>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-result" id="quizResult"></div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Гра «Зимовий табір Міші» • Створено за реальними пригодами Міші, Лери та Артема ❄️
+  </footer>
+
+  <!-- Вбудоване вікно симулятора гри -->
+  <div class="modal-overlay" id="gameModal">
+    <div class="game-window">
+      <button class="close-modal" onclick="closeGame()">✕</button>
+      <div class="sim-header">
+        <h3 id="simDayTitle">День 1: Освоєння</h3>
+        <div class="sim-timer" id="simTimer">⏳ 02:00</div>
+      </div>
+      <div class="sim-progress-track">
+        <div class="sim-progress-fill" id="simProgressFill"></div>
+      </div>
+      <div class="sim-stage">
+        <div class="sim-emoji" id="simEmoji">🚌</div>
+        <h2 id="simActTitle" style="margin-bottom: 8px;">Приїзд у табір</h2>
+        <p id="simActDesc" style="color: #cbd5e1;">Міша, Лера та Артем приїхали в табір.</p>
+      </div>
+      <div class="sim-schedule" id="simSchedule"></div>
+      <div class="sim-controls">
+        <button class="sim-btn secondary" id="simPauseBtn" onclick="toggleSimPause()">⏸ Пауза</button>
+        <button class="sim-btn secondary" onclick="nextSimActivity()">⏩ Наступна подія</button>
+        <button class="sim-btn" onclick="nextSimDay()">Наступний день →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const gameData = [
+      {
+        tab: "День 1",
+        title: "День 1: Освоєння в таборі",
+        durationText: "Тривалість у грі: 2 хвилини",
+        seconds: 120,
+        events: [
+          { icon: "🚌", name: "Приїзд у табір", desc: "Міша, Лера та Артем приїхали та заселилися в кімнати." },
+          { icon: "🍽️", name: "Вечеря", desc: "Перша спільна вечеря в їдальні після дороги." },
+          { icon: "😴", name: "Сон", desc: "Відбій, щоб набратися сил перед завтрашніми пригодами." }
+        ]
+      },
+      {
+        tab: "День 2",
+        title: "День 2: Плюшки, IT та англійська",
+        durationText: "Тривалість у грі: 5 хвилин",
+        seconds: 300,
+        events: [
+          { icon: "⏰", name: "Підйом", desc: "Прокидаємося в горах і готуємося до активного дня." },
+          { icon: "🤸", name: "Зарядка", desc: "Бадьора ранкова розминка на свіжому повітрі." },
+          { icon: "🛷", name: "Катання на плюшках", desc: "Веселі спуски з гірки на тюбінгах-плюшках!" },
+          { icon: "🍲", name: "Обід", desc: "Смачний гарячий обід у їдальні." },
+          { icon: "🛋️", name: "Тихий час", desc: "Спокійний відпочинок у кімнатах після гірки." },
+          { icon: "💻", name: "Урок IT", desc: "Заняття з програмування та створення проєктів." },
+          { icon: "🇬🇧", name: "Англійська мова", desc: "Цікавий урок англійської мови разом із командою." },
+          { icon: "🍝", name: "Вечеря", desc: "Вечірня трапеза та обговорення вражень." },
+          { icon: "🌙", name: "Спати", desc: "Відбій після насиченого дня." }
+        ]
+      },
+      {
+        tab: "День 3",
+        title: "День 3: Лижі, IT та англійська",
+        durationText: "Тривалість у грі: 5 хвилин",
+        seconds: 300,
+        events: [
+          { icon: "⏰", name: "Підйом", desc: "Новий ранок у зимовому таборі." },
+          { icon: "🤸", name: "Зарядка", desc: "Розігріваємо м'язи перед виходом на схил." },
+          { icon: "⛷️", name: "Катання на лижах", desc: "Замість плюшок сьогодні справжні гірські лижі!" },
+          { icon: "🍲", name: "Обід", desc: "Ситний обід для відновлення енергії." },
+          { icon: "🛋️", name: "Тихий час", desc: "Перепочинок у кімнатах з Лерою та Артемом." },
+          { icon: "💻", name: "Урок IT", desc: "Продовжуємо вивчати IT та кодинг." },
+          { icon: "🇬🇧", name: "Англійська мова", desc: "Практикуємо розмовну англійську мову." },
+          { icon: "🍝", name: "Вечеря", desc: "Смачна вечеря в дружній компанії." },
+          { icon: "🌙", name: "Спати", desc: "Солодкий сон після катання на лижах." }
+        ]
+      },
+      {
+        tab: "День 4",
+        title: "День 4: Баня та маршмелоу",
+        durationText: "Тривалість у грі: 5 хвилин",
+        seconds: 300,
+        events: [
+          { icon: "🏔️", name: "Денні пригоди", desc: "Зимові ігри та спілкування з Лерою та Артемом." },
+          { icon: "🧖‍♂️", name: "Гаряча баня", desc: "Гріємося в бані після морозного дня." },
+          { icon: "🔥", name: "Смаження маршмелоу", desc: "Збираємося біля вогнища та смажимо солодке маршмелоу!" },
+          { icon: "🌙", name: "Сон", desc: "Затишне завершення четвертого дня." }
+        ]
+      },
+      {
+        tab: "День 5",
+        title: "День 5: Катання на поні",
+        durationText: "Тривалість у грі: 5 хвилин",
+        seconds: 300,
+        events: [
+          { icon: "⏰", name: "Ранок у таборі", desc: "Зарядка та сніданок перед особливою прогулянкою." },
+          { icon: "🐴", name: "Катання на поні", desc: "Сьогодні без бані й маршмелоу — катаємося на поні засніженими стежками!" },
+          { icon: "💻", name: "Підсумкові заняття", desc: "Обід, тихий час та фінальні активності в таборі." },
+          { icon: "🌙", name: "Вечеря і спати", desc: "Готуємося до завтрашніх зборів додому." }
+        ]
+      },
+      {
+        tab: "Дні 6–7",
+        title: "Дні 6–7: Збори та дорога в Київ",
+        durationText: "Фінальний етап гри (2 хвилини)",
+        seconds: 120,
+        events: [
+          { icon: "🎒", name: "Збори речей", desc: "Міша, Лера та Артем пакують валізи та прощаються з табором." },
+          { icon: "🚆", name: "Повернення в Київ", desc: "Їдемо додому в Київ із купою незабутніх спогадів!" }
+        ]
+      }
+    ];
+
+    let selectedPreview = 0;
+
+    function renderPreview() {
+      const tabs = document.getElementById('previewTabs');
+      tabs.innerHTML = gameData.map((d, i) => `
+        <button class="day-tab ${i === selectedPreview ? 'active' : ''}" onclick="selectPreview(${i})">${d.tab}</button>
+      `).join('');
+
+      const day = gameData[selectedPreview];
+      document.getElementById('previewContent').innerHTML = `
+        <div class="day-header">
+          <h3 style="font-size: 1.45rem;">${day.title}</h3>
+          <span class="day-time-tag">⏳ ${day.durationText}</span>
+        </div>
+        <div class="events-tags">
+          ${day.events.map(e => `<div class="event-pill">${e.icon} ${e.name}</div>`).join('')}
+        </div>
+      `;
+    }
+
+    function selectPreview(idx) {
+      selectedPreview = idx;
+      renderPreview();
+    }
+
+    const quizData = [
+      {
+        q: "Скільки часу триває перший день освоєння у грі?",
+        options: ["2 хвилини", "5 хвилин", "10 хвилин", "1 хвилину"],
+        correct: 0
+      },
+      {
+        q: "На чому каталися Міша, Лера та Артем на 3-й день замість плюшок?",
+        options: ["На санчатах", "На лижах", "На ковзанах", "На поні"],
+        correct: 1
+      },
+      {
+        q: "Куди вирушила команда на 6–7 день після зборів речей?",
+        options: ["У Львів", "У Київ", "В Одесу", "У Карпати"],
+        correct: 1
+      }
+    ];
+
+    let currentQuiz = 0;
+
+    function renderQuiz() {
+      const item = quizData[currentQuiz];
+      document.getElementById('quizQuestion').textContent = `Питання ${currentQuiz + 1}/${quizData.length}: ${item.q}`;
+      document.getElementById('quizResult').textContent = "";
+      document.getElementById('quizOptions').innerHTML = item.options.map((opt, idx) => `
+        <button class="quiz-btn" onclick="checkAnswer(${idx})">${opt}</button>
+      `).join('');
+    }
+
+    function checkAnswer(idx) {
+      const res = document.getElementById('quizResult');
+      if (idx === quizData[currentQuiz].correct) {
+        res.style.color = "#4ade80";
+        res.textContent = "✅ Правильно! Ти справжній знавець табору!";
+        setTimeout(() => {
+          currentQuiz = (currentQuiz + 1) % quizData.length;
+          renderQuiz();
+        }, 1300);
+      } else {
+        res.style.color = "#f87171";
+        res.textContent = "❌ Не зовсім! Спробуй ще раз.";
+      }
+    }
+
+    let simDay = 0;
+    let simElapsed = 0;
+    let simPaused = false;
+    let simInterval = null;
+
+    function openGame() {
+      document.getElementById('gameModal').classList.add('open');
+      simDay = 0;
+      simElapsed = 0;
+      simPaused = false;
+      document.getElementById('simPauseBtn').textContent = "⏸ Пауза";
+      updateSimUI();
+      if (simInterval) clearInterval(simInterval);
+      simInterval = setInterval(tickSim, 1000);
+    }
+
+    function closeGame() {
+      document.getElementById('gameModal').classList.remove('open');
+      clearInterval(simInterval);
+    }
+
+    function tickSim() {
+      if (simPaused) return;
+      const day = gameData[simDay];
+      simElapsed++;
+      if (simElapsed >= day.seconds) {
+        if (simDay < gameData.length - 1) {
+          simDay++;
+          simElapsed = 0;
+        } else {
+          simElapsed = day.seconds;
+        }
+      }
+      updateSimUI();
+    }
+
+    function updateSimUI() {
+      const day = gameData[simDay];
+      const rem = Math.max(0, day.seconds - simElapsed);
+      const mins = String(Math.floor(rem / 60)).padStart(2, '0');
+      const secs = String(rem % 60).padStart(2, '0');
+      const pct = Math.min(100, (simElapsed / day.seconds) * 100);
+
+      document.getElementById('simDayTitle').textContent = day.title;
+      document.getElementById('simTimer').textContent = `⏳ ${mins}:${secs}`;
+      document.getElementById('simProgressFill').style.width = `${pct}%`;
+
+      const actLen = day.seconds / day.events.length;
+      const actIdx = Math.min(day.events.length - 1, Math.floor(simElapsed / actLen));
+      const act = day.events[actIdx];
+
+      document.getElementById('simEmoji').textContent = act.icon;
+      document.getElementById('simActTitle').textContent = act.name;
+      document.getElementById('simActDesc').textContent = act.desc;
+
+      const sched = document.getElementById('simSchedule');
+      sched.innerHTML = day.events.map((ev, idx) => {
+        let cls = '';
+        let mark = '⚪';
+        if (idx < actIdx) { cls = 'done'; mark = '✅'; }
+        else if (idx === actIdx) { cls = 'current'; mark = '▶️'; }
+        return `<div class="sim-item ${cls}">${mark} ${ev.icon} ${ev.name}</div>`;
+      }).join('');
+    }
+
+    function toggleSimPause() {
+      simPaused = !simPaused;
+      document.getElementById('simPauseBtn').textContent = simPaused ? "▶ Продовжити" : "⏸ Пауза";
+    }
+
+    function nextSimActivity() {
+      const day = gameData[simDay];
+      const actLen = day.seconds / day.events.length;
+      const nextIdx = Math.floor(simElapsed / actLen) + 1;
+      if (nextIdx < day.events.length) {
+        simElapsed = Math.ceil(nextIdx * actLen);
+      } else {
+        nextSimDay();
+      }
+      updateSimUI();
+    }
+
+    function nextSimDay() {
+      simDay = (simDay + 1) % gameData.length;
+      simElapsed = 0;
+      updateSimUI();
+    }
+
+    function createSnow() {
+      const snow = document.getElementById('snow');
+      for (let i = 0; i < 40; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.textContent = '❄';
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+        flake.style.animationDuration = (Math.random() * 6 + 5) + 's';
+        flake.style.animationDelay = Math.random() * 5 + 's';
+        snow.appendChild(flake);
+      }
+    }
+
+    createSnow();
+    renderPreview();
+    renderQuiz();
+  </script>
+</body>
+</html>
